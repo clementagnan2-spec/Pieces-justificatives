@@ -1,0 +1,51 @@
+{
+  "name": "compta-syscohada-usgaap",
+  "version": "1.0.0",
+  "description": "Application de comptabilité à double référentiel SYSCOHADA et US GAAP",
+  "main": "main.js",
+  "author": "Compta",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable --publish never"
+  },
+  "dependencies": {
+    "jszip": "3.10.1",
+    "mammoth": "1.6.0",
+    "pdfjs-dist": "3.11.174",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "org.compta.syscohada.usgaap",
+    "productName": "Compta SYSCOHADA US GAAP",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "app/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "Compta-SYSCOHADA-US-GAAP-${version}-Installateur.${ext}"
+    },
+    "portable": {
+      "artifactName": "Compta-SYSCOHADA-US-GAAP-${version}-Portable.${ext}"
+    }
+  }
+}

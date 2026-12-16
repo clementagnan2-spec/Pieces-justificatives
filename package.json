@@ -20,6 +20,7 @@
     "electron-builder": "25.1.8"
   },
   "build": {
+    "npmRebuild": false,
     "appId": "org.compta.syscohada.usgaap",
     "productName": "Compta SYSCOHADA US GAAP",
     "directories": {

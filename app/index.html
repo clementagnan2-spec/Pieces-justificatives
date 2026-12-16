@@ -25,6 +25,9 @@ textarea{width:100%;height:340px;font:12px ui-monospace,monospace;white-space:pr
 <nav class="bar" id="nav"></nav>
 <main id="main"></main>
 <input type="file" id="file" multiple hidden>
+<script>
+if(window.bridge)window.claude={use:async()=>({limits:async()=>({images:{maxCount:5}}),json:async(p,o={})=>{const r=await window.bridge.ask(p,await Promise.all((o.images||[]).map(b=>b.arrayBuffer())));if(r.error)throw new Error(r.error);return r.data}})};
+</script>
 <script src="../node_modules/jszip/dist/jszip.min.js"></script>
 <script src="../node_modules/pdfjs-dist/build/pdf.min.js"></script>
 <script src="../node_modules/pdfjs-dist/build/pdf.worker.min.js"></script>

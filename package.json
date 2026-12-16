@@ -1,6 +1,6 @@
 {
   "name": "compta-syscohada-usgaap",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Application de comptabilité à double référentiel SYSCOHADA et US GAAP",
   "main": "main.js",
   "author": "Compta",
@@ -30,7 +30,9 @@
       "main.js",
       "app/**/*",
       "node_modules/**/*",
-      "package.json"
+      "package.json",
+      "preload.js",
+      "claude.js"
     ],
     "win": {
       "target": [

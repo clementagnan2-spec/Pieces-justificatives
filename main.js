@@ -1,12 +1,5 @@
 const { app, BrowserWindow, shell } = require('electron');
 const path = require('node:path');
-const { ipcMain } = require('electron');
-const { ask } = require('./claude');
-
-ipcMain.handle('claude', async (_e, prompt, images) => {
-  try { return { data: await ask(prompt, images) }; }
-  catch (e) { return { error: e.message }; }
-});
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -17,7 +10,6 @@ function createWindow() {
     title: 'Compta SYSCOHADA / US GAAP',
     backgroundColor: '#f3f5f4',
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true

@@ -29,7 +29,7 @@ Les exécutables sont créés dans `release/`.
 - L'interface, la saisie, le plan de comptes, les états comptables, les imports de fichiers et l'import ZIP proviennent du fichier HTML d'origine.
 - Les bibliothèques ZIP, PDF, Excel et Word sont incluses localement : leur chargement ne dépend pas d'un CDN distant.
 - L'export du journal CSV utilise le téléchargement standard du navigateur et fonctionne dans l'application de bureau.
-- **Analyse par Claude** : le logiciel envoie lui-même les pièces à Claude via Claude Code, avec votre propre abonnement. Les pièces sont transmises à Anthropic (Internet requis). Installation, une seule fois, dans PowerShell : `irm https://claude.ai/install.ps1 | iex`, puis lancez `claude` et connectez-vous. Usage personnel : pour distribuer ce logiciel à des tiers, utilisez des clés API.
+- **L'analyse automatique des justificatifs par IA n'est pas encore opérationnelle dans cette version autonome.** Le HTML d'origine appelait `window.claude.use('sample')`, une API propre à un environnement Claude qui n'existe pas dans Electron. Une intégration à un fournisseur IA (API, clé sécurisée et règles de traitement) est nécessaire pour activer cette fonction. La saisie manuelle et les états comptables restent disponibles.
 - Les données actuelles sont conservées dans le stockage local du profil de l'application. Faites régulièrement des sauvegardes de vos données ; cette version ne constitue pas encore un système multi-utilisateur ou une base comptable centralisée.
 
 ## Vérifications avant utilisation réelle
